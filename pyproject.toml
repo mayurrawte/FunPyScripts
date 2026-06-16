@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "indian-railway-stations"
+version = "0.1.0"
+description = "Offline lookup for Indian Railways stations: code, name, zone, state and coordinates. No API key, no network calls."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+keywords = ["india", "railway", "irctc", "stations", "station-codes", "offline"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Database",
+    "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/mayurrawte/funpyscripts"
+Repository = "https://github.com/mayurrawte/funpyscripts"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/indian_railway_stations"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/indian_railway_stations/data/stations.json" = "indian_railway_stations/data/stations.json"
